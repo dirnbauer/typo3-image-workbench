@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.4] - 2026-11-20
+
+### Changed
+
+- Allow nr-llm 0.51.1 alongside the previously supported releases. The image generation calls are unchanged; PHPStan level 8, the unit tests and the functional tests pass against nr-llm 0.51.1 with nr-vault 1.10 and TYPO3 14.3.12, and still against nr-llm 0.41.18.
+
 ## 0.3.3 — 2026-10-24
 
 - Refresh the Babel and browser compatibility dependency lock and rebuild the image editor on Node 26.12.1 with npm 12.2.1.
