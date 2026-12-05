@@ -3,7 +3,7 @@
 [![CI](https://github.com/dirnbauer/typo3-image-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/dirnbauer/typo3-image-workbench/actions/workflows/ci.yml)
 [![TYPO3 14.3](https://img.shields.io/badge/TYPO3-14.3-orange.svg)](https://get.typo3.org/version/14)
 [![PHP 8.4](https://img.shields.io/badge/PHP-8.4%2B-777bb3.svg)](https://www.php.net/supported-versions.php)
-[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 
 ## What it is
 
@@ -79,6 +79,10 @@ The asset build fails when the editor's label list and `Resources/Private/Langua
 
 Full manual in [`Documentation/`](Documentation/Index.rst): what it does and does not do, installation and the nr-llm configuration, every TSconfig option, the editor and generation workflow with its failure messages, and a developer reference covering the routes, services, labels and theming, privacy and billing, and the test suites.
 
-## License
+## Licence
 
-GPL-2.0-or-later.
+[GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
+
+Copyright (C) 2026 webconsulting GmbH
+
+Third-party material in this package keeps its own licence; each item, its source and its licence text are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
