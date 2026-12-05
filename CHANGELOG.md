@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.5] - 2026-12-05
+
+### Changed
+
+- nr-llm has no upper limit below 2.0 any more (`^0.34 || ^0.35 || ^0.41.3 || >=0.51.1 <2.0`), so a new nr-llm release no longer waits for a release of this extension. The price: a later nr-llm that changes something the extension uses is installed without Composer objecting. Tested up to 0.55.2. The image generation calls are unchanged: nr-llm's image service, its options and the exceptions the panel handles are identical from 0.51.1 to 0.55.2. PHPStan level 8, the unit tests and the functional tests pass against nr-llm 0.55.2 with nr-vault 1.13 and TYPO3 14.3.12; the unit and functional tests also against 0.52.1, 0.53.0 and 0.54.0.
+
 ## [0.3.4] - 2026-11-20
 
 ### Changed
