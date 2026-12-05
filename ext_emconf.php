@@ -9,12 +9,12 @@ $EM_CONF[$_EXTKEY] = [
     'author' => 'webconsulting.at',
     'author_email' => 'office@webconsulting.at',
     'state' => 'beta',
-    'version' => '0.3.5',
+    'version' => '0.3.6',
     'constraints' => [
         'depends' => [
             'php' => '8.4.0-8.99.99',
             'typo3' => '14.3.7-14.99.99',
-            'nr_llm' => '0.34.0-0.99.99',
+            'nr_llm' => '0.34.0-0.0.0',
         ],
         'conflicts' => [],
         'suggests' => [],

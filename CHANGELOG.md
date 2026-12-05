@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.6] - 2026-12-05
+
+### Changed
+
+- nr-llm has no upper limit at all (`^0.34 || ^0.35 || ^0.41.3 || >=0.51.1`; 0.3.5 stopped below 2.0). Composer installs every later nr-llm, a 2.x included, without a release of this extension; no code changed. Tested up to 0.55.2. `ext_emconf.php` says the same (`0.34.0-0.0.0`, where `0.0.0` means no upper limit).
+- CI validates with `composer validate --strict --no-check-all`: the check for loose constraints is off because the open nr-llm constraint is intended, every other warning still fails.
+
 ## [0.3.5] - 2026-12-05
 
 ### Changed
