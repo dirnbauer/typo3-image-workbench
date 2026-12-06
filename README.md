@@ -25,8 +25,11 @@ Georg Ringer's [image-editor](https://github.com/georgringer/image-editor) estab
 
 ## Install
 
+The package is not on Packagist; Composer installs it from its GitHub repository:
+
 ```bash
-composer require webconsulting/image-workbench
+composer config repositories.image-workbench vcs https://github.com/dirnbauer/typo3-image-workbench.git
+composer require webconsulting/image-workbench:^0.3
 vendor/bin/typo3 extension:setup
 ```
 

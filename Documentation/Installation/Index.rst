@@ -24,7 +24,8 @@ Install with Composer
 
 ..  code-block:: bash
 
-    composer require webconsulting/image-workbench
+    composer config repositories.image-workbench vcs https://github.com/dirnbauer/typo3-image-workbench.git
+    composer require webconsulting/image-workbench:^0.3
     vendor/bin/typo3 extension:setup
 
 The editor bundle is committed, so there is nothing to build for a normal
