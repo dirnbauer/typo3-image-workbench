@@ -30,6 +30,20 @@
             </div>
         </div>
 
+        <template data-background-options>
+            <div class="form-group">
+                <label class="form-label" for="workbench-background">
+                    <f:translate key="background.label" domain="image_workbench.messages" />
+                </label>
+                <select id="workbench-background" class="form-select">
+                    <option value=""><f:translate key="background.clear" domain="image_workbench.messages" /></option>
+                    <option value="#fff3da"><f:translate key="background.ivory" domain="image_workbench.messages" /></option>
+                    <option value="#073e46"><f:translate key="background.petrol" domain="image_workbench.messages" /></option>
+                    <option value="#71263e"><f:translate key="background.berry" domain="image_workbench.messages" /></option>
+                </select>
+            </div>
+        </template>
+
         <f:if condition="{ai.visible}">
             <div class="image-workbench-panel">
                 <f:render section="AiPanel" arguments="{ai: ai}" />

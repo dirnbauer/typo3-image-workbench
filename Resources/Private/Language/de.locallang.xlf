@@ -361,5 +361,35 @@
         <target>Der Server hat nicht geantwortet. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.</target>
       </segment>
     </unit>
+    <unit id="background.label">
+      <segment state="final">
+        <source>Background for this copy</source>
+        <target>Hintergrund für diese Kopie</target>
+      </segment>
+    </unit>
+    <unit id="background.clear">
+      <segment state="final">
+        <source>Transparent</source>
+        <target>Transparent</target>
+      </segment>
+    </unit>
+    <unit id="background.ivory">
+      <segment state="final">
+        <source>Ivory</source>
+        <target>Elfenbein</target>
+      </segment>
+    </unit>
+    <unit id="background.petrol">
+      <segment state="final">
+        <source>Petrol</source>
+        <target>Petrol</target>
+      </segment>
+    </unit>
+    <unit id="background.berry">
+      <segment state="final">
+        <source>Berry</source>
+        <target>Beere</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

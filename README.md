@@ -55,6 +55,8 @@ None of it widens access. The file-list action, the context-menu entry, the edit
 
 In the **Media** module, pick **Edit image** among the actions of an image row or from its context menu. Edit, then **Save as copy** (asks for a name) or **Overwrite original** (asks for confirmation) in the document header. The panel beside the editor takes a description of 10–8,000 characters and a size the configured model supports, and saves the generated image as a **new PNG** next to the source — generation never overwrites. Every generated file is listed below the form with a link that opens it in the workbench.
 
+For a PNG or WebP with transparent pixels, **Save as copy** also previews ivory, petrol and berry backgrounds. Choose a colour to fill the transparent areas in the copy, or leave the background transparent. The original file stays unchanged.
+
 nr-llm books provider usage and cost against the configuration and the backend user, and enforces that user's budget.
 
 ## Develop

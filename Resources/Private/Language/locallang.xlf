@@ -301,5 +301,30 @@
         <source>The server did not answer. Check your connection and try again.</source>
       </segment>
     </unit>
+    <unit id="background.label">
+      <segment>
+        <source>Background for this copy</source>
+      </segment>
+    </unit>
+    <unit id="background.clear">
+      <segment>
+        <source>Transparent</source>
+      </segment>
+    </unit>
+    <unit id="background.ivory">
+      <segment>
+        <source>Ivory</source>
+      </segment>
+    </unit>
+    <unit id="background.petrol">
+      <segment>
+        <source>Petrol</source>
+      </segment>
+    </unit>
+    <unit id="background.berry">
+      <segment>
+        <source>Berry</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

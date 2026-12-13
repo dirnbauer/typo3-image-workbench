@@ -261,9 +261,63 @@ class ImageWorkbench {
     }
   }
 
-  askForCopyName() {
+  // Only flatten for a copy. The original, the editable layers and undo stay intact.
+  async backgroundOptions() {
+    if (!['png', 'webp'].includes(this.extension)) return null;
+    const image = new Image();
+    image.src = this.exportImage();
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    // Inspect strips so a large image never needs a second full-size pixel array.
+    let transparent = false;
+    for (let y = 0; y < canvas.height && !transparent; y += 64) {
+      const { data } = ctx.getImageData(0, y, canvas.width, Math.min(64, canvas.height - y));
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] < 255) {
+          transparent = true;
+          break;
+        }
+      }
+    }
+    if (!transparent) return null;
+    const options = this.root.querySelector('[data-background-options]')?.content.firstElementChild?.cloneNode(true);
+    if (!options) return null;
+    const select = options.querySelector('select');
+    image.alt = '';
+    image.style.cssText = 'display:block;width:auto;max-width:100%;max-height:min(34vh,300px);margin:.75rem auto';
+    options.append(image);
+    select.addEventListener('change', () => {
+      image.style.backgroundColor = select.value || 'transparent';
+    });
+    return {
+      fields: options,
+      exportCopy: () => {
+        if (!select.value) return image.src;
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = select.value;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/' + this.extension, 0.92);
+      },
+    };
+  }
+
+  async askForCopyName() {
     if (this.busy) {
       return;
+    }
+    let background;
+    this.busy = true;
+    try {
+      background = await this.backgroundOptions();
+    } catch {
+      Notification.error(labels.get('save.failure.title'), labels.get('error.invalidImage'));
+      return;
+    } finally {
+      this.busy = false;
     }
     const inputId = 'image-workbench-copy-name';
     const suffix = `.${this.extension}`;
@@ -276,7 +330,7 @@ class ImageWorkbench {
         return;
       }
       modal.hideModal();
-      this.save('copy', name);
+      this.save('copy', name, background?.exportCopy());
     };
 
     const modal = Modal.advanced({
@@ -303,6 +357,7 @@ class ImageWorkbench {
             </div>
             <div class="form-text" id="${inputId}-help">${labels.get('save.dialog.help')}</div>
           </div>
+          ${background?.fields}
         </form>`,
       buttons: [
         {
@@ -347,16 +402,19 @@ class ImageWorkbench {
     });
   }
 
-  /**
-   * @param {'copy'|'overwrite'} mode
-   * @param {string} filename name of the copy, ignored for an overwrite
-   */
-  async save(mode, filename = '') {
+  exportImage() {
     const exported = this.editor?.getCurrentImgData(
       { name: this.baseName, extension: EXPORT_TYPES[this.extension] ?? 'png', quality: 0.92 },
       1,
     );
-    const image = exported?.imageData?.imageBase64;
+    return exported?.imageData?.imageBase64;
+  }
+
+  /**
+   * @param {'copy'|'overwrite'} mode
+   * @param {string} filename name of the copy, ignored for an overwrite
+   */
+  async save(mode, filename = '', image = this.exportImage()) {
     if (!image) {
       Notification.error(labels.get('save.failure.title'), labels.get('error.invalidImage'));
       return;
