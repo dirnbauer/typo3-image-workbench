@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.7] - 2026-12-19
+
+### Added
+
+- **Save as copy** previews a PNG or WebP with transparent pixels on ivory, petrol and berry backgrounds and can fill the transparent areas with the chosen colour. The original file stays unchanged.
+- `LICENSE` with the unmodified GNU GPL v2 text; the package was always GPL-2.0-or-later but shipped no licence file. `THIRD_PARTY_NOTICES.md` carries the MIT notices of the bundled Filerobot Image Editor and its libraries, whose comments the build strips.
+
+### Changed
+
+- README and installation chapter register the GitHub repository before `composer require`, because the package is not on Packagist.
+
 ## [0.3.6] - 2026-12-05
 
 ### Changed
