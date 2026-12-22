@@ -94,7 +94,7 @@
     <unit id="overwrite.dialog.message">
       <segment state="final">
         <source>{name} is replaced by the edited image and its thumbnails are regenerated. Every page that shows the file shows the new version. This cannot be undone.</source>
-        <target>{name} wird durch das bearbeitete Bild ersetzt und seine Vorschaubilder werden neu erzeugt. Jede Seite, die die Datei zeigt, zeigt danach die neue Version. Das lässt sich nicht rückgängig machen.</target>
+        <target>{name} wird durch das bearbeitete Bild ersetzt und die Vorschaubilder werden neu erzeugt. Alle Seiten mit dieser Datei zeigen danach die neue Version. Das lässt sich nicht rückgängig machen.</target>
       </segment>
     </unit>
     <unit id="overwrite.dialog.submit">
@@ -280,13 +280,13 @@
     <unit id="ai.unavailable.title">
       <segment state="final">
         <source>AI generation is not set up</source>
-        <target>KI-Erzeugung ist nicht eingerichtet</target>
+        <target>KI-Bilderzeugung ist nicht eingerichtet</target>
       </segment>
     </unit>
     <unit id="ai.unavailable.message">
       <segment state="final">
         <source>Store an API key for the image provider in nr-llm, then reload this page. Editors do not see this panel until then.</source>
-        <target>Hinterlegen Sie in nr-llm einen API-Schlüssel für den Bildanbieter und laden Sie die Seite neu. Bis dahin sehen Redakteure dieses Panel nicht.</target>
+        <target>Hinterlegen Sie in nr-llm einen API-Key für den Bildanbieter und laden Sie die Seite neu. Bis dahin bleibt dieses Panel für die Redaktion ausgeblendet.</target>
       </segment>
     </unit>
     <unit id="error.accessDenied">
@@ -316,13 +316,13 @@
     <unit id="error.aiDisabled">
       <segment state="final">
         <source>AI generation is switched off for your backend group.</source>
-        <target>KI-Erzeugung ist für Ihre Backend-Gruppe ausgeschaltet.</target>
+        <target>Die KI-Bilderzeugung ist für Ihre Backend-Gruppe deaktiviert.</target>
       </segment>
     </unit>
     <unit id="error.aiUnavailable">
       <segment state="final">
         <source>AI generation is not available right now.</source>
-        <target>KI-Erzeugung ist gerade nicht verfügbar.</target>
+        <target>Die KI-Bilderzeugung ist derzeit nicht verfügbar.</target>
       </segment>
     </unit>
     <unit id="error.promptLength">
@@ -346,7 +346,7 @@
     <unit id="error.promptRejected">
       <segment state="final">
         <source>The description was rejected by the content policy.</source>
-        <target>Die Beschreibung wurde von der Inhaltsrichtlinie abgelehnt.</target>
+        <target>Die Beschreibung wurde aufgrund der Inhaltsrichtlinie abgelehnt.</target>
       </segment>
     </unit>
     <unit id="error.generationFailed">

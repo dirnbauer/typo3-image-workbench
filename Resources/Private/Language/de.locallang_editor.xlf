@@ -40,7 +40,7 @@
     <unit id="changesLoseWarningHint">
       <segment state="final">
         <source>If you reset, your changes will be lost. Do you want to continue?</source>
-        <target>Wenn Sie „Zurücksetzen“ wählen, gehen Ihre Änderungen verloren. Möchten Sie fortfahren?</target>
+        <target>Beim Zurücksetzen gehen Ihre Änderungen verloren. Möchten Sie fortfahren?</target>
       </segment>
     </unit>
     <unit id="discardChangesWarningHint">
@@ -610,7 +610,7 @@
     <unit id="cropSizeLowerThanResizedWarning">
       <segment state="final">
         <source>Note, the selected crop area is lower than the applied resize which might cause quality decrease</source>
-        <target>Hinweis: Der gewählte Ausschnitt ist kleiner als die eingestellte Größe, das kann die Bildqualität verringern.</target>
+        <target>Hinweis: Der gewählte Ausschnitt ist kleiner als die Zielgröße. Das kann die Bildqualität verringern.</target>
       </segment>
     </unit>
     <unit id="actualSize">
@@ -688,7 +688,7 @@
     <unit id="aiTab">
       <segment state="final">
         <source>AI tools</source>
-        <target>KI-Werkzeuge</target>
+        <target>KI-Tools</target>
       </segment>
     </unit>
     <unit id="objectRemovalTool">
