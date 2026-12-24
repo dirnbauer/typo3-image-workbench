@@ -32,7 +32,7 @@ MIT-licensed, which may be distributed with GPL-2.0-or-later code.
 | [`react-reconciler`](https://www.npmjs.com/package/react-reconciler) | 0.34.0 | MIT |
 | [`its-fine`](https://www.npmjs.com/package/its-fine) | 2.1.1 | MIT |
 | [`use-image`](https://www.npmjs.com/package/use-image) | 1.1.4 | MIT |
-| [`styled-components`](https://www.npmjs.com/package/styled-components) | 6.6.0 | MIT |
+| [`styled-components`](https://www.npmjs.com/package/styled-components) | 6.7.0 | MIT |
 | [`stylis`](https://www.npmjs.com/package/stylis) | 4.3.6 | MIT |
 | [`@emotion/is-prop-valid`](https://www.npmjs.com/package/@emotion/is-prop-valid) | 1.4.0 | MIT |
 | [`@emotion/memoize`](https://www.npmjs.com/package/@emotion/memoize) | 0.9.0 | MIT |
@@ -45,7 +45,7 @@ MIT-licensed, which may be distributed with GPL-2.0-or-later code.
 | [`react-is`](https://www.npmjs.com/package/react-is) | 19.3.1 | MIT |
 | [`react-is`](https://www.npmjs.com/package/react-is) | 16.13.1 | MIT |
 | [`object-assign`](https://www.npmjs.com/package/object-assign) | 4.1.1 | MIT |
-| [`@babel/runtime`](https://www.npmjs.com/package/@babel/runtime) | 7.29.10 | MIT |
+| [`@babel/runtime`](https://www.npmjs.com/package/@babel/runtime) | 7.29.20 | MIT |
 
 ## Licence texts
 
@@ -272,7 +272,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### `styled-components@6.6.0`
+### `styled-components@6.7.0`
 
 ```text
 MIT License
@@ -557,7 +557,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### `@babel/runtime@7.29.10`
+### `@babel/runtime@7.29.20`
 
 ```text
 MIT License
