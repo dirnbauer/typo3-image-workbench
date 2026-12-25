@@ -34,6 +34,10 @@ final readonly class ImageFormatConverter
 
     private const int QUALITY = 90;
 
+    public const int MAX_DIMENSION = 16_384;
+
+    public const int MAX_PIXELS = 67_108_864;
+
     public function supports(string $extension): bool
     {
         return array_key_exists(strtolower($extension), self::MIME_BY_EXTENSION);
@@ -50,16 +54,29 @@ final readonly class ImageFormatConverter
         }
 
         $actualMime = new \finfo(FILEINFO_MIME_TYPE)->buffer($binary);
-        if ($actualMime === $targetMime) {
-            return $binary;
-        }
         if (!in_array($actualMime, self::MIME_BY_EXTENSION, true)) {
             throw new \RuntimeException('Unsupported image data.', 1752910103);
+        }
+
+        $dimensions = @getimagesizefromstring($binary);
+        if ($dimensions === false || $dimensions[0] < 1 || $dimensions[1] < 1) {
+            throw new \RuntimeException('The image data could not be decoded.', 1752910104);
+        }
+        if (
+            $dimensions[0] > self::MAX_DIMENSION
+            || $dimensions[1] > self::MAX_DIMENSION
+            || ($dimensions[0] * $dimensions[1]) > self::MAX_PIXELS
+        ) {
+            throw new \RuntimeException('The image dimensions exceed the allowed limit.', 1752910107);
         }
 
         $image = @imagecreatefromstring($binary);
         if (!$image instanceof \GdImage) {
             throw new \RuntimeException('The image data could not be decoded.', 1752910104);
+        }
+
+        if ($actualMime === $targetMime) {
+            return $binary;
         }
 
         // No imagedestroy(): GdImage is garbage-collected since PHP 8.0 and

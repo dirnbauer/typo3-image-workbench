@@ -161,12 +161,30 @@ final class ImageFormatConverterTest extends TestCase
     }
 
     #[Test]
-    public function everySupportedExtensionMapsToAnImageMimeType(): void
+    public function truncatedSameFormatImageDataIsRejected(): void
     {
-        foreach (ImageFormatConverter::MIME_BY_EXTENSION as $extension => $mime) {
-            self::assertMatchesRegularExpression('/^[a-z]+$/', $extension);
-            self::assertStringStartsWith('image/', $mime);
-        }
+        $truncated = substr($this->image('png'), 0, 40);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionCode(1752910104);
+
+        $this->converter->toExtension($truncated, 'png');
+    }
+
+    #[Test]
+    public function oversizedImageDimensionsAreRejectedBeforeDecoding(): void
+    {
+        $png = $this->image('png');
+        // Overwrite width and height in the PNG IHDR chunk (bytes 16..23)
+        // with dimensions beyond MAX_DIMENSION without allocating huge memory.
+        $oversizedHeader = substr($png, 0, 16)
+            . pack('NN', ImageFormatConverter::MAX_DIMENSION + 1, 10)
+            . substr($png, 24);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionCode(1752910107);
+
+        $this->converter->toExtension($oversizedHeader, 'png');
     }
 
     /**

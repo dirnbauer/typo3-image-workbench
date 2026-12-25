@@ -34,7 +34,12 @@ final readonly class ImagePersistenceService
         $temporaryPath = GeneralUtility::tempnam('image_workbench_', '.' . $extension);
 
         try {
-            GeneralUtility::writeFile($temporaryPath, $binary, true);
+            $written = @file_put_contents($temporaryPath, $binary);
+            if ($written !== strlen($binary)) {
+                throw new \RuntimeException('Failed to write temporary image file.', 1752910108);
+            }
+            GeneralUtility::fixPermissions($temporaryPath);
+
             return $source->getStorage()->addFile(
                 $temporaryPath,
                 $folder,

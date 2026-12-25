@@ -25,6 +25,12 @@ final readonly class SaveController
 {
     use BackendContextTrait;
 
+    /** Maximum decoded image payload accepted from the canvas (25 MiB). */
+    public const int MAX_PAYLOAD_BYTES = 25 * 1024 * 1024;
+
+    /** Upper bound for the base64 data: URL before running regex or decoding. */
+    private const int MAX_DATA_URL_BYTES = 35 * 1024 * 1024;
+
     public function __construct(
         private EditableImageFinder $images,
         private ImagePersistenceService $persistence,
@@ -50,9 +56,17 @@ final readonly class SaveController
             return $this->failure('error.accessDenied', 403);
         }
 
-        $binary = $this->decodeDataUrl(self::stringParameter($body, 'image'));
+        $dataUrl = self::stringParameter($body, 'image');
+        if (strlen($dataUrl) > self::MAX_DATA_URL_BYTES) {
+            return $this->failure('error.invalidImage', 413);
+        }
+
+        $binary = $this->decodeDataUrl($dataUrl);
         if ($binary === null) {
             return $this->failure('error.invalidImage', 400);
+        }
+        if (strlen($binary) > self::MAX_PAYLOAD_BYTES) {
+            return $this->failure('error.invalidImage', 413);
         }
 
         try {
@@ -68,7 +82,11 @@ final readonly class SaveController
                 'exception' => $exception,
             ]);
 
-            return $this->failure('error.saveFailed', 500, $exception->getMessage());
+            return match ($exception->getCode()) {
+                1752910101, 1752910102 => $this->failure('error.accessDenied', 403),
+                1752910103, 1752910104, 1752910106, 1752910107 => $this->failure('error.invalidImage', 400),
+                default => $this->failure('error.saveFailed', 500),
+            };
         }
 
         return new JsonResponse([
@@ -97,12 +115,12 @@ final readonly class SaveController
         return is_string($binary) && $binary !== '' ? $binary : null;
     }
 
-    private function failure(string $key, int $status, string $detail = ''): ResponseInterface
+    private function failure(string $key, int $status): ResponseInterface
     {
         return new JsonResponse([
             'success' => false,
             'message' => $this->label($key),
-            'detail' => $detail,
+            'detail' => '',
         ], $status);
     }
 }
