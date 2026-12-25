@@ -3,11 +3,18 @@ name: CI
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
 
 jobs:
   lint:
@@ -28,6 +35,14 @@ jobs:
       # every other warning.
       - name: Validate composer.json
         run: composer validate --strict --no-check-all
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - name: Install dependencies
         run: composer install --no-progress --no-interaction
       - name: Audit dependencies
@@ -47,6 +62,14 @@ jobs:
         with:
           php-version: '8.4'
           coverage: none
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - run: composer install --no-progress --no-interaction
       - run: composer ci:cgl -- --dry-run
 
@@ -60,6 +83,14 @@ jobs:
           php-version: '8.4'
           coverage: none
           ini-values: memory_limit=1G
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - run: composer install --no-progress --no-interaction
       - run: composer ci:phpstan
 
@@ -77,6 +108,14 @@ jobs:
           php-version: ${{ matrix.php-version }}
           extensions: gd
           coverage: none
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - run: composer install --no-progress --no-interaction
       - run: composer ci:tests:unit
 
@@ -114,6 +153,14 @@ jobs:
           php-version: ${{ matrix.php-version }}
           extensions: gd, intl, mysqli
           coverage: none
+      - name: Cache Composer
+        uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - run: composer install --no-progress --no-interaction
       - run: composer ci:tests:functional
 
